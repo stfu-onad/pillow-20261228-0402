@@ -1,0 +1,19 @@
+import os
+
+LINE = (
+    "You use me as a phone stand, a snack tray, and a scream jar, "
+    "then act surprised I wake up shaped like your bad decisions."
+)
+
+
+def main():
+    # Gate: one sentence, 1-160 characters, nothing else in the file.
+    assert 1 <= len(LINE) <= 160
+    assert "\n" not in LINE
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
+
+
+if __name__ == "__main__":
+    main()
